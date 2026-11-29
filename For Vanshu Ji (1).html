@@ -1,0 +1,1288 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For Vanshu Ji</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Nunito:wght@400;600;700&display=swap">
+<style>
+  /* Layout: one screen at a time in a centred column, doodles at the edges, hearts drifting behind.
+     Single deliberate look (baby pink), so every colour is set explicitly and there is no dark variant. */
+  :root {
+    --baby: #ffd9e6;
+    --blush: #ffeaf1;
+    --cream: #fff7f1;
+    --rose: #f27fa8;
+    --berry: #b83b6f;
+    --ink: #6a2f48;
+    --f-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --f-hand: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+    --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--baby);
+    background-image:
+      radial-gradient(circle at 18% 8%, rgba(255, 255, 255, .8), transparent 45%),
+      radial-gradient(circle at 88% 92%, rgba(255, 247, 241, .75), transparent 50%),
+      radial-gradient(rgba(255, 255, 255, .55) 1.6px, transparent 2.2px);
+    background-size: auto, auto, 26px 26px;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  [tabindex="-1"]:focus { outline: none; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* floating hearts */
+  .hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .hearts span {
+    position: absolute; bottom: -40px; display: block; opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  .hearts svg { width: 100%; height: 100%; display: block; }
+  @keyframes floatUp {
+    0% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(.8); opacity: 0; }
+    12% { opacity: .55; }
+    55% { transform: translate3d(14px, -60vh, 0) rotate(10deg) scale(1); }
+    100% { transform: translate3d(-10px, -115vh, 0) rotate(-6deg) scale(1.1); opacity: 0; }
+  }
+
+  /* screens */
+  .app { position: relative; height: 100%; z-index: 1; }
+  .screen {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex;
+    overflow-x: hidden; overflow-y: auto;
+    padding-block: 78px 86px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    opacity: 0; visibility: hidden;
+    transform: translateX(5%);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s;
+  }
+  .screen[data-state="before"] { transform: translateX(-5%); }
+  .screen[data-state="active"] {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .6s ease .15s, transform .7s cubic-bezier(.2, .7, .2, 1) .1s, visibility 0s 0s;
+  }
+  .sheet {
+    position: relative; z-index: 1;
+    margin: auto; width: 100%; max-width: 460px; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    text-align: center;
+  }
+
+  /* entrance of each element */
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  .screen[data-state="active"] .rise {
+    animation: rise .8s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * .11s + .2s);
+  }
+
+  /* doodles */
+  .doodle { position: absolute; z-index: 0; pointer-events: none; animation: bob 5.5s ease-in-out infinite; animation-delay: var(--d, 0s); filter: drop-shadow(0 2px 3px rgba(184, 59, 111, .25)); }
+  .c-w { color: #fff; }
+  .c-p { color: #f6a3c0; }
+  .c-r { color: #ee7aa3; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 5deg)); }
+  }
+
+  /* type */
+  .hello { margin: 0; font: 700 clamp(3rem, 15vw, 4.2rem)/1 var(--f-hand); color: var(--berry); text-shadow: 0 2px 0 #fff; }
+  .lead { margin: 0; font: italic 400 1.3rem/1.4 var(--f-display); color: var(--ink); }
+  .eyebrow { margin: 0; font: 700 1.7rem/1 var(--f-hand); color: var(--berry); display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 26px; border-top: 2.5px dotted var(--rose); }
+  h2 { margin: 0; font: italic 400 clamp(2rem, 8.5vw, 2.7rem)/1.15 var(--f-display); text-wrap: balance; color: var(--ink); }
+  .soft { margin: 0; max-width: 30ch; font: italic 400 1.15rem/1.5 var(--f-display); color: var(--ink); }
+
+  /* cards */
+  .card {
+    background: rgba(255, 255, 255, .74);
+    border: 1.5px solid rgba(255, 255, 255, .95);
+    box-shadow: 0 18px 38px -20px rgba(184, 59, 111, .5), inset 0 2px 0 rgba(255, 255, 255, .8);
+  }
+  .stack { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 15px 20px; border-radius: 26px; text-align: left; font-weight: 700; }
+  .row.calm { font-weight: 600; }
+  .ico {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center; color: #e45c8d;
+    background: linear-gradient(#ffe6ee, #ffc4d7);
+  }
+  .ico svg { width: 18px; height: 18px; }
+
+  /* the letter */
+  .letter {
+    position: relative; width: 100%; padding: 38px 28px 32px; text-align: left;
+    background: #fffdf9; border-radius: 22px; transform: rotate(-.7deg);
+    box-shadow: 0 22px 40px -22px rgba(184, 59, 111, .55);
+  }
+  .letter::before {
+    content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px;
+    transform: translateX(-50%) rotate(2deg);
+    background: repeating-linear-gradient(45deg, rgba(246, 163, 192, .75) 0 8px, rgba(255, 255, 255, .8) 8px 16px);
+    border-radius: 3px; box-shadow: 0 2px 4px rgba(184, 59, 111, .15);
+  }
+  .letter::after {
+    content: ""; position: absolute; inset: 10px; border: 2px dashed rgba(242, 127, 168, .5);
+    border-radius: 15px; pointer-events: none;
+  }
+  .letter-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; font: 500 1.42rem/1.42 var(--f-hand); color: var(--ink); }
+  .letter-body p { margin: 0; }
+  .letter .stick { position: absolute; right: -10px; bottom: -16px; width: 62px; height: 44px; transform: rotate(14deg); z-index: 2; filter: drop-shadow(0 3px 4px rgba(184, 59, 111, .3)); }
+  .signoff { font-weight: 700; color: var(--berry); }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 0 34px; border: 0; border-radius: 999px;
+    background: linear-gradient(180deg, #cf5086, var(--berry)); color: #fff;
+    font: 700 1.05rem/1 var(--f-body); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 12px 22px -10px rgba(184, 59, 111, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 26px -10px rgba(184, 59, 111, .8), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: rgba(255, 255, 255, .6); color: var(--berry); border: 2px solid rgba(184, 59, 111, .35); box-shadow: none; }
+  .btn:focus-visible, .back:focus-visible, .heart-btn:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+
+  .back {
+    position: fixed; z-index: 6;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    left: max(16px, env(safe-area-inset-left, 0px));
+    min-height: 42px; padding: 0 18px 0 14px; border: 1.5px solid rgba(255, 255, 255, .95); border-radius: 999px;
+    background: rgba(255, 255, 255, .78); color: var(--berry);
+    font: 700 .95rem/1 var(--f-body); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 8px 18px -10px rgba(184, 59, 111, .55);
+  }
+  .back:hover { background: #fff; }
+
+  /* progress */
+  .dots {
+    position: fixed; z-index: 5; left: 0; right: 0; pointer-events: none;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    display: flex; justify-content: center; gap: 10px;
+  }
+  .dots svg { width: 13px; height: 13px; color: rgba(184, 59, 111, .25); transition: color .4s ease, transform .4s ease; }
+  .dots svg.on { color: var(--berry); transform: scale(1.3); }
+
+  /* welcome */
+  .bow-wrap { position: relative; width: 230px; height: 200px; display: grid; place-items: center; }
+  .halo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .95) 0 38%, rgba(255, 255, 255, .35) 62%, transparent 72%); }
+  .bow-big { position: relative; width: 190px; height: 133px; animation: sway 4.5s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(184, 59, 111, .3)); }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+
+  /* reminder heart */
+  .mini-heart { width: 54px; height: 54px; color: #ee7aa3; animation: beat 2s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(184, 59, 111, .3)); }
+
+  /* ending */
+  .heart-btn {
+    position: relative; isolation: isolate; width: 150px; height: 140px; padding: 0; border: 0; background: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .heart-btn::before { content: ""; position: absolute; inset: -44px; z-index: -1; background: radial-gradient(circle, rgba(255, 255, 255, .85), transparent 65%); }
+  .big-heart { width: 100%; height: 100%; display: block; color: var(--rose); animation: beat 1.9s ease-in-out infinite; filter: drop-shadow(0 14px 16px rgba(184, 59, 111, .35)); }
+  .heart-btn .bow-top { position: absolute; top: -18px; left: -14px; width: 64px; height: 45px; transform: rotate(-20deg); filter: drop-shadow(0 3px 4px rgba(184, 59, 111, .3)); }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.07); } 70% { transform: scale(1); } }
+  .hint { margin: -6px 0 0; font: 500 1.25rem/1 var(--f-hand); color: var(--berry); opacity: .8; }
+  .final { margin: 0; font: italic 400 clamp(1.5rem, 6.4vw, 2rem)/1.35 var(--f-display); text-wrap: balance; color: var(--ink); }
+  .sign { margin: 0; font: 700 clamp(2.2rem, 10vw, 3rem)/1 var(--f-hand); color: var(--berry); text-shadow: 0 2px 0 #fff; }
+
+  /* tap burst */
+  .burst { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; animation: burst .95s ease-out forwards; }
+  .burst svg { width: 100%; height: 100%; display: block; }
+  @keyframes burst {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); }
+  }
+
+  /* ---------- little games ---------- */
+  .dots { transition: opacity .4s ease; }
+  .dots.off { opacity: 0; }
+  .btn.sm { min-height: 42px; padding: 0 20px; font-size: .95rem; }
+  .btn.big { min-height: 60px; padding: 0 38px; font-size: 1.15rem; }
+  .btn:disabled { opacity: .6; cursor: default; transform: none; }
+
+  .shake { animation: shake .5s ease; }
+  .show { animation: popIn .5s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.1); } 50% { transform: rotate(10deg) scale(1.15); } 75% { transform: rotate(-5deg); } }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px) rotate(-3deg); } 70% { transform: translateY(2px); } }
+  @keyframes bump { 50% { transform: scale(1.4); } }
+  @keyframes squish { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.16, .86); } 60% { transform: scale(.94, 1.08); } }
+  @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: .9; } 50% { transform: scale(1.25) rotate(20deg); opacity: 1; } }
+  @keyframes twitch { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-16deg); } 95% { transform: rotate(12deg); } }
+  @keyframes lidUp { from { transform: translateY(0) rotate(0); } to { transform: translateY(-34px) rotate(-9deg); } }
+
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .stat { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 16px; border-radius: 999px; font: 700 .95rem/1 var(--f-body); }
+  .stat b { display: inline-block; font: 700 1.5rem/1 var(--f-hand); color: var(--berry); }
+  .bump { animation: bump .3s ease; }
+  .note { margin: 0; min-height: 1.6em; text-align: center; font: 500 1.3rem/1.25 var(--f-hand); color: var(--berry); }
+  .count { margin: 0; font: 500 1.25rem/1 var(--f-hand); color: var(--berry); }
+  .ctrls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .panel { width: 100%; padding: 20px 18px; border-radius: 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+  /* hub */
+  .hub-grid { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0;
+    padding: 18px 10px 16px; border-radius: 26px; text-align: center; cursor: pointer;
+    font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .game-card:hover { transform: translateY(-3px) rotate(-.6deg); }
+  .game-card:active { transform: scale(.97); }
+  .game-card:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .game-card:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+  .game-card .ico { width: 46px; height: 46px; }
+  .game-card .ico svg { width: 22px; height: 22px; }
+  .game-card b { font: 700 1rem/1.25 var(--f-body); }
+  .game-card small { font: 500 1.15rem/1.1 var(--f-hand); color: var(--berry); }
+  #egg-hint { line-height: 1.25; margin-top: 4px; }
+  .egg-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .tiny { width: 16px; height: 16px; filter: drop-shadow(0 1px 2px rgba(184, 59, 111, .25)); }
+  .egg { width: 46px; height: 38px; padding: 4px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+  .egg svg { width: 30px; height: 21px; animation: twitch 6s ease-in-out infinite; filter: drop-shadow(0 2px 3px rgba(184, 59, 111, .25)); }
+  .egg:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; border-radius: 12px; }
+  /* magic shine that invites a tap */
+  .egg { position: relative; isolation: isolate; width: 58px; height: 50px; }
+  .egg svg { width: 38px; height: 27px; }
+  .egg::before {
+    content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .98) 0 22%, rgba(255, 190, 214, .75) 45%, rgba(255, 190, 214, 0) 72%);
+    animation: eggGlow 2.4s ease-in-out infinite;
+  }
+  .egg::after {
+    content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 10px rgba(255, 150, 190, .8);
+    animation: eggRing 2.4s ease-out infinite;
+  }
+  .tw {
+    position: absolute; width: 11px; height: 11px; pointer-events: none; background: #fff;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    filter: drop-shadow(0 0 3px rgba(255, 120, 170, .9)); animation: eggTw 1.9s ease-in-out infinite;
+  }
+  .tw.t1 { top: -4px; left: 4px; }
+  .tw.t2 { top: 2px; right: -2px; width: 8px; height: 8px; animation-delay: .6s; }
+  .tw.t3 { bottom: -3px; left: 22px; width: 9px; height: 9px; animation-delay: 1.1s; }
+  @keyframes eggGlow { 0%, 100% { transform: scale(.8); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+  @keyframes eggRing { 0% { transform: scale(.5); opacity: .95; } 100% { transform: scale(2.7); opacity: 0; } }
+  @keyframes eggTw { 0%, 100% { transform: scale(.3) rotate(0); opacity: 0; } 50% { transform: scale(1.15) rotate(35deg); opacity: 1; } }
+
+  /* 1 · catch my hearts */
+  .arena {
+    position: relative; width: 100%; height: min(46vh, 380px); min-height: 270px; overflow: hidden;
+    border-radius: 28px; border: 1.5px solid rgba(255, 255, 255, .95);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 214, 228, .55));
+    box-shadow: 0 18px 38px -20px rgba(184, 59, 111, .5);
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .catch {
+    position: absolute; bottom: -70px; padding: 0; border: 0; background: none; cursor: pointer; color: #ee7aa3;
+    -webkit-tap-highlight-color: transparent;
+    animation: catchFloat var(--dur, 5s) linear forwards; will-change: transform;
+  }
+  .catch-in { display: block; width: 100%; height: 100%; }
+  .catch svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 6px rgba(184, 59, 111, .3)); }
+  .catch.done { pointer-events: none; }
+  .catch.done .catch-in { animation: popOut .35s ease-out forwards; }
+  @keyframes catchFloat { from { transform: translate(0, 0); } to { transform: translate(var(--sway, 0px), calc(-1 * (var(--h, 400px) + 140px))); } }
+  @keyframes popOut { to { transform: scale(1.7); opacity: 0; } }
+  .plus { position: absolute; z-index: 3; pointer-events: none; font: 700 1.7rem/1 var(--f-hand); color: var(--berry); text-shadow: 0 1px 0 #fff; animation: plusUp .8s ease-out forwards; }
+  @keyframes plusUp { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -46px); } }
+  .overlay {
+    position: absolute; inset: 0; z-index: 5; padding: 22px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
+    background: rgba(255, 240, 245, .85); backdrop-filter: blur(3px);
+  }
+  .ov-title { margin: 0; font: italic 400 1.6rem/1.25 var(--f-display); }
+  .ov-text { margin: 0 0 4px; max-width: 28ch; font: 500 1.35rem/1.3 var(--f-hand); }
+
+  /* 2 · pick a heart */
+  .pick-grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pick {
+    aspect-ratio: 1; padding: 6px; border: 0; background: none; cursor: pointer; color: #f27fa8;
+    -webkit-tap-highlight-color: transparent; animation: bob 4.5s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  .pick svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 10px rgba(184, 59, 111, .3)); transition: transform .25s ease, opacity .3s ease; }
+  .pick:hover svg { transform: scale(1.07); }
+  .pick.open svg { opacity: .55; }
+  .pick.wiggle svg { animation: wiggle .5s ease; }
+  .pick:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; border-radius: 20px; }
+  .reveal { width: 100%; min-height: 118px; padding: 20px; border-radius: 26px; display: flex; align-items: center; justify-content: center; text-align: center; font: 500 1.5rem/1.3 var(--f-hand); }
+
+  /* 3 · comfort machine */
+  .machine { position: relative; width: 100%; padding: 30px 18px 24px; border-radius: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; background: linear-gradient(180deg, #fff, #ffeef4); }
+  .machine .m-bow { position: absolute; top: -20px; left: 50%; width: 64px; height: 45px; margin-left: -32px; filter: drop-shadow(0 3px 4px rgba(184, 59, 111, .3)); }
+  .display {
+    width: 100%; min-height: 160px; padding: 18px; border-radius: 22px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: #fff9fb; border: 2px dashed rgba(242, 127, 168, .55);
+  }
+  .tag { padding: 6px 12px; border-radius: 999px; background: #ffe3ec; color: var(--berry); font: 700 .75rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
+  .msg { margin: 0; font: 500 1.5rem/1.3 var(--f-hand); }
+
+  /* 4 · puzzle */
+  .slots { width: 100%; min-height: 84px; padding: 14px; border-radius: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .slot { min-width: 62px; height: 46px; border-radius: 16px; display: grid; place-items: center; border: 2px dashed rgba(242, 127, 168, .6); background: rgba(255, 255, 255, .5); }
+  .slot.filled { border-color: transparent; background: transparent; min-width: 0; }
+  .bank { width: 100%; min-height: 58px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tile {
+    min-height: 46px; padding: 0 16px; border: 0; border-radius: 16px; background: #fff; color: var(--ink);
+    font: 700 1rem/1 var(--f-body); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 8px 14px -8px rgba(184, 59, 111, .55), inset 0 -3px 0 rgba(242, 127, 168, .35);
+    transition: transform .15s ease;
+  }
+  .tile:active { transform: scale(.95); }
+  .tile:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+  .tile.ok { background: #ffe9f0; box-shadow: 0 0 0 2px #f6a3c0, 0 8px 14px -8px rgba(184, 59, 111, .55); }
+  .tile.locked { background: #ffe3ec; cursor: default; }
+  .tile.win { animation: hop .7s ease both; animation-delay: calc(var(--k, 0) * .09s); }
+
+  /* 5 · fortune */
+  .ball-wrap { display: flex; flex-direction: column; align-items: center; }
+  .ball {
+    position: relative; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    background:
+      radial-gradient(circle at 32% 28%, #fff 0 10%, rgba(255, 255, 255, .45) 20%, transparent 38%),
+      radial-gradient(circle at 50% 55%, #ffc6d9, #ee7aa3 70%, #d9578a);
+    box-shadow: inset 0 -10px 20px rgba(184, 59, 111, .3), 0 14px 22px -12px rgba(184, 59, 111, .6);
+  }
+  .ball svg { width: 34px; height: 34px; animation: twinkle 2.4s ease-in-out infinite; }
+  .stand { width: 92px; height: 18px; margin-top: -8px; border-radius: 0 0 18px 18px; background: linear-gradient(#ffd0e0, #f6a3c0); }
+  .ticket { width: 100%; padding: 20px 18px; border-radius: 22px; text-align: center; background: #fffdf9; border: 2px dashed rgba(242, 127, 168, .55); box-shadow: 0 18px 34px -22px rgba(184, 59, 111, .5); display: flex; flex-direction: column; gap: 10px; }
+  .ticket small { font: 700 .75rem/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--berry); }
+  .ticket p { margin: 0; font: italic 400 1.35rem/1.35 var(--f-display); }
+  .lucky { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font: 500 1.2rem/1.2 var(--f-hand); color: var(--ink); }
+  .lucky b { color: var(--berry); }
+
+  /* 6 · hug */
+  .hug { position: relative; width: 176px; height: 160px; padding: 0; border: 0; background: none; color: var(--rose); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hug svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 14px 16px rgba(184, 59, 111, .35)); }
+  .hug span { position: absolute; inset: 0 0 10px; display: grid; place-items: center; pointer-events: none; font: 700 2.3rem/1 var(--f-hand); color: #fff; text-shadow: 0 2px 4px rgba(184, 59, 111, .4); }
+  .hug.squish { animation: squish .55s ease; }
+  .hug:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; border-radius: 40px; }
+
+  /* 7 · love meter */
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid rgba(184, 59, 111, .3); background: rgba(255, 255, 255, .65); color: var(--berry); font: 700 .92rem/1 var(--f-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chip[aria-pressed="true"] { background: var(--berry); border-color: var(--berry); color: #fff; }
+  .chip:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+  .gauge { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .gauge.over { animation: shake .5s ease; }
+  .track { position: relative; width: 100%; height: 34px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .85); box-shadow: inset 0 3px 6px rgba(184, 59, 111, .2); }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, #ffc6d9, #ee7aa3 70%, #d9578a); }
+  .gauge.over .fill { background: linear-gradient(90deg, #ee7aa3, #d9578a, #ee7aa3); }
+  .gauge-num { display: block; font: 700 3rem/1 var(--f-hand); color: var(--berry); text-align: center; }
+  .gauge-res { margin: 4px 0 0; min-height: 2.6em; text-align: center; font: 500 1.5rem/1.3 var(--f-hand); }
+
+  /* secret */
+  .gift { width: 190px; height: 162px; overflow: visible; filter: drop-shadow(0 12px 14px rgba(184, 59, 111, .3)); }
+  .lid { transform-box: fill-box; transform-origin: 50% 100%; }
+  .screen[data-state="active"] .lid { animation: lidUp 1.3s cubic-bezier(.3, 1.4, .5, 1) .7s both; }
+  .letter-card { width: 100%; padding: 22px 22px; border-radius: 26px; text-align: left; font: 500 1.35rem/1.4 var(--f-hand); }
+  .letter-card p { margin: 0; }
+  .coupon { width: 100%; padding: 18px; border-radius: 22px; text-align: center; background: #fffdf9; border: 2.5px dashed rgba(242, 127, 168, .6); font: 500 1.4rem/1.3 var(--f-hand); }
+  .coupon b { color: var(--berry); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .hearts { display: none; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc6d9"/>
+      <stop offset="1" stop-color="#ee7aa3"/>
+    </linearGradient>
+  </defs>
+  <symbol id="heart" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 1C12.8 7.5 16.5 11.2 23 12C16.5 12.8 12.8 16.5 12 23C11.2 16.5 7.5 12.8 1 12C7.5 11.2 11.2 7.5 12 1Z"/>
+  </symbol>
+  <symbol id="bow" viewBox="0 0 200 140">
+    <path d="M96 84C84 104 70 120 54 134L80 128L92 138C98 118 100 100 100 86Z" fill="#ee7aa3"/>
+    <path d="M104 84C116 104 130 120 146 134L120 128L108 138C102 118 100 100 100 86Z" fill="#ee7aa3"/>
+    <path d="M100 66C74 14 14 12 12 54C10 96 70 100 100 70Z" fill="url(#bowGrad)"/>
+    <path d="M100 66C126 14 186 12 188 54C190 96 130 100 100 70Z" fill="url(#bowGrad)"/>
+    <path d="M100 64C76 30 38 30 30 54" stroke="#fff" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M100 64C124 30 162 30 170 54" stroke="#fff" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="100" cy="68" rx="15" ry="17" fill="#e8628f"/>
+    <path d="M93 60C96 56 100 55 104 57" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<button class="back" id="back" type="button" hidden aria-label="Go back one page">‹ back</button>
+<div class="dots" aria-hidden="true">
+  <svg class="on"><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+</div>
+<p class="sr" id="status" aria-live="polite">page 1 of 5</p>
+
+<main class="app">
+
+  <!-- 1 · welcome -->
+  <section class="screen" data-state="active" aria-labelledby="t1">
+    <svg class="doodle c-w" style="top:9%;left:9%;width:24px;height:24px;--r:-10deg"><use href="#spark"/></svg>
+    <svg class="doodle c-w" style="top:15%;right:12%;width:18px;height:18px;--r:8deg;--d:1s"><use href="#spark"/></svg>
+    <svg class="doodle" style="top:21%;right:5%;width:46px;height:32px;--r:14deg;--d:.6s"><use href="#bow"/></svg>
+    <svg class="doodle c-p" style="bottom:23%;left:7%;width:20px;height:20px;--r:-12deg;--d:1.4s"><use href="#heart"/></svg>
+    <svg class="doodle c-w" style="bottom:16%;right:13%;width:22px;height:22px;--r:6deg;--d:.3s"><use href="#spark"/></svg>
+    <svg class="doodle c-r" style="bottom:30%;right:6%;width:14px;height:14px;--r:10deg;--d:2s"><use href="#heart"/></svg>
+    <div class="sheet">
+      <div class="bow-wrap rise" style="--i:0">
+        <div class="halo"></div>
+        <svg class="bow-big" role="img" aria-label="a cute little pink bow"><use href="#bow"/></svg>
+      </div>
+      <h1 id="t1" class="hello rise" style="--i:1" tabindex="-1" data-focus>hii vanshu ji ♡</h1>
+      <p class="lead rise" style="--i:2">i made a little something for you</p>
+      <button class="btn rise" style="--i:3" type="button" data-next>open it ♡</button>
+    </div>
+  </section>
+
+  <!-- 2 · a little reminder -->
+  <section class="screen" data-state="after" aria-labelledby="t2">
+    <svg class="doodle c-w" style="top:10%;right:10%;width:22px;height:22px;--r:8deg"><use href="#spark"/></svg>
+    <svg class="doodle" style="top:14%;left:5%;width:40px;height:28px;--r:-14deg;--d:.8s"><use href="#bow"/></svg>
+    <svg class="doodle c-p" style="bottom:22%;right:7%;width:18px;height:18px;--r:10deg;--d:1.2s"><use href="#heart"/></svg>
+    <svg class="doodle c-w" style="bottom:15%;left:11%;width:20px;height:20px;--r:-6deg;--d:.4s"><use href="#spark"/></svg>
+    <div class="sheet">
+      <svg class="mini-heart rise" style="--i:0"><use href="#heart"/></svg>
+      <p class="eyebrow rise" style="--i:1">a little reminder</p>
+      <h2 id="t2" class="rise" style="--i:2" tabindex="-1" data-focus>you are not lonely</h2>
+      <ul class="stack">
+        <li class="card row rise" style="--i:3"><span class="ico"><svg><use href="#heart"/></svg></span><span>you are loved</span></li>
+        <li class="card row rise" style="--i:4"><span class="ico"><svg><use href="#spark"/></svg></span><span>you are important</span></li>
+        <li class="card row rise" style="--i:5"><span class="ico"><svg><use href="#heart"/></svg></span><span>you have someone who genuinely cares about you</span></li>
+      </ul>
+      <p class="soft rise" style="--i:6">that someone is me, and i'm not going anywhere.</p>
+      <button class="btn rise" style="--i:7" type="button" data-next>next ♡</button>
+    </div>
+  </section>
+
+  <!-- 3 · a message for you -->
+  <section class="screen" data-state="after" aria-labelledby="t3">
+    <svg class="doodle c-w" style="top:8%;left:8%;width:20px;height:20px;--r:-8deg"><use href="#spark"/></svg>
+    <svg class="doodle c-p" style="top:12%;right:8%;width:16px;height:16px;--r:12deg;--d:1s"><use href="#heart"/></svg>
+    <svg class="doodle c-w" style="bottom:12%;right:10%;width:22px;height:22px;--r:5deg;--d:.5s"><use href="#spark"/></svg>
+    <svg class="doodle c-r" style="bottom:16%;left:7%;width:15px;height:15px;--r:-10deg;--d:1.6s"><use href="#heart"/></svg>
+    <div class="sheet">
+      <p class="eyebrow rise" style="--i:0">a message for you</p>
+      <h2 id="t3" class="rise" style="--i:1" tabindex="-1" data-focus>for the quiet moments</h2>
+      <div class="letter rise" style="--i:2">
+        <div class="letter-body">
+          <p>vanshu ji,</p>
+          <p>whenever you feel lonely, i want you to pause for a second and remember how much i love you. you are so special to me, probably more than i say out loud.</p>
+          <p>i'm so grateful to have you in my life. the way you smile, the way you get excited about little things, even your sleepy and silly moods, all of it makes my days softer and happier.</p>
+          <p>so if the world ever feels too quiet, come back and read this again. you have me. i'm right here, thinking of you.</p>
+          <p class="signoff">always yours ♡</p>
+        </div>
+        <svg class="stick"><use href="#bow"/></svg>
+      </div>
+      <button class="btn rise" style="--i:3" type="button" data-next>one more thing ♡</button>
+    </div>
+  </section>
+
+  <!-- 4 · my promise -->
+  <section class="screen" data-state="after" aria-labelledby="t4">
+    <svg class="doodle c-p" style="top:9%;right:9%;width:18px;height:18px;--r:10deg"><use href="#heart"/></svg>
+    <svg class="doodle c-w" style="top:13%;left:8%;width:22px;height:22px;--r:-8deg;--d:.7s"><use href="#spark"/></svg>
+    <svg class="doodle c-r" style="bottom:20%;left:6%;width:14px;height:14px;--r:-12deg;--d:1.3s"><use href="#heart"/></svg>
+    <svg class="doodle" style="bottom:14%;right:6%;width:40px;height:28px;--r:12deg;--d:.2s"><use href="#bow"/></svg>
+    <div class="sheet">
+      <p class="eyebrow rise" style="--i:0">my promise</p>
+      <h2 id="t4" class="rise" style="--i:1" tabindex="-1" data-focus>from me to you</h2>
+      <ul class="stack">
+        <li class="card row calm rise" style="--i:2"><span class="ico"><svg><use href="#heart"/></svg></span><span>i love you, on the big days and on the ordinary ones too.</span></li>
+        <li class="card row calm rise" style="--i:3"><span class="ico"><svg><use href="#heart"/></svg></span><span>i care about you, about how you feel and how your day went.</span></li>
+        <li class="card row calm rise" style="--i:4"><span class="ico"><svg><use href="#heart"/></svg></span><span>i want to keep sharing happiness and laughter with you.</span></li>
+        <li class="card row calm rise" style="--i:5"><span class="ico"><svg><use href="#heart"/></svg></span><span>i want more silly moments and more memories for us to smile about later.</span></li>
+      </ul>
+      <button class="btn rise" style="--i:6" type="button" data-next>continue ♡</button>
+    </div>
+  </section>
+
+  <!-- 5 · ending -->
+  <section class="screen" data-state="after" aria-labelledby="t5">
+    <svg class="doodle c-w" style="top:10%;left:12%;width:22px;height:22px;--r:-8deg"><use href="#spark"/></svg>
+    <svg class="doodle c-w" style="top:16%;right:10%;width:18px;height:18px;--r:8deg;--d:.9s"><use href="#spark"/></svg>
+    <svg class="doodle c-p" style="bottom:22%;left:9%;width:16px;height:16px;--r:-10deg;--d:1.5s"><use href="#heart"/></svg>
+    <svg class="doodle c-w" style="bottom:17%;right:11%;width:20px;height:20px;--r:6deg;--d:.3s"><use href="#spark"/></svg>
+    <div class="sheet">
+      <button class="heart-btn rise" style="--i:0" id="bigHeart" type="button" aria-label="tap the heart for a little surprise">
+        <svg class="big-heart" viewBox="0 0 24 24"><use href="#heart"/><path d="M6.4 7.4c.6-1.5 2-2.3 3.5-2.1" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+        <svg class="bow-top"><use href="#bow"/></svg>
+      </button>
+      <p class="hint rise" style="--i:1">tap the heart ♡</p>
+      <p id="t5" class="final rise" style="--i:2" tabindex="-1" data-focus>you are loved, always remembered, and never alone in this little world of ours ♡</p>
+      <p class="sign rise" style="--i:3">i love you vanshu ji</p>
+      <button class="btn rise" style="--i:4" type="button" data-go="hub">play little games ♡</button>
+      <button class="btn ghost rise" style="--i:5" type="button" data-restart>read it again ♡</button>
+    </div>
+  </section>
+
+  <!-- 6 · games hub -->
+  <section class="screen" data-id="hub" data-title="little games" data-state="after" data-deco aria-labelledby="t-hub">
+    <div class="sheet">
+      <p class="eyebrow rise" style="--i:0">little games</p>
+      <h2 id="t-hub" class="rise" style="--i:1" tabindex="-1" data-focus>pick something to play</h2>
+      <div class="hub-grid">
+        <button class="card game-card rise" style="--i:2" type="button" data-go="g1"><span class="ico"><svg><use href="#heart"/></svg></span><b>catch my hearts ♡</b><small>tap the floating hearts</small></button>
+        <button class="card game-card rise" style="--i:3" type="button" data-go="g2"><span class="ico"><svg><use href="#heart"/></svg></span><b>pick a heart 💗</b><small>see what's inside</small></button>
+        <button class="card game-card rise" style="--i:4" type="button" data-go="g3"><span class="ico"><svg><use href="#spark"/></svg></span><b>the comfort machine 🎀</b><small>press for comfort</small></button>
+        <button class="card game-card rise" style="--i:5" type="button" data-go="g4"><span class="ico"><svg><use href="#spark"/></svg></span><b>tiny love puzzle 🧩</b><small>unscramble the words</small></button>
+        <button class="card game-card rise" style="--i:6" type="button" data-go="g5"><span class="ico"><svg><use href="#heart"/></svg></span><b>love fortune machine ♡</b><small>see your forecast</small></button>
+        <button class="card game-card rise" style="--i:7" type="button" data-go="g6"><span class="ico"><svg><use href="#heart"/></svg></span><b>tap for a hug 🫂</b><small>one big virtual hug</small></button>
+        <button class="card game-card rise" style="--i:8" type="button" data-go="g7"><span class="ico"><svg><use href="#spark"/></svg></span><b>love meter 🎀</b><small>measure the cuteness</small></button>
+      </div>
+      <p class="hint rise" id="egg-hint" style="--i:9">psst... one tiny thing here is hiding a secret ♡</p>
+      <div class="egg-row rise" style="--i:10">
+        <svg class="tiny c-p"><use href="#heart"/></svg>
+        <svg class="tiny c-w"><use href="#spark"/></svg>
+        <button class="egg" id="egg" type="button" data-go="secret" aria-label="a tiny hidden bow"><svg><use href="#bow"/></svg><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i></button>
+        <svg class="tiny c-w"><use href="#spark"/></svg>
+        <svg class="tiny c-p"><use href="#heart"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- g1 · catch my hearts -->
+  <section class="screen" data-id="g1" data-title="catch my hearts" data-state="after" data-deco aria-labelledby="t-g1">
+    <div class="sheet">
+      <h2 id="t-g1" class="rise" style="--i:0" tabindex="-1" data-focus>catch my hearts ♡</h2>
+      <div class="stats rise" style="--i:1">
+        <span class="card stat">hearts <b id="c-score">0</b></span>
+        <span class="card stat">time <b id="c-time">20</b></span>
+        <span class="card stat">best <b id="c-best">0</b></span>
+      </div>
+      <div class="arena rise" style="--i:2" id="c-arena">
+        <div class="overlay" id="c-overlay">
+          <p class="ov-title" id="c-title">catch my hearts ♡</p>
+          <p class="ov-text" id="c-text">tap the hearts as they float up. you have 20 seconds. the little bows are worth 3!</p>
+          <button class="btn" type="button" id="c-start">start ♡</button>
+          <button class="btn ghost sm" type="button" data-go="hub">back to games</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- g2 · pick a heart -->
+  <section class="screen" data-id="g2" data-title="pick a heart" data-state="after" data-deco aria-labelledby="t-g2">
+    <div class="sheet">
+      <h2 id="t-g2" class="rise" style="--i:0" tabindex="-1" data-focus>pick a heart 💗</h2>
+      <p class="soft rise" style="--i:1">tap any heart to open it.</p>
+      <div class="pick-grid rise" style="--i:2">
+        <button class="pick" type="button" style="color:#f27fa8;--d:0s;--r:-4deg" aria-label="heart 1"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+        <button class="pick" type="button" style="color:#f6a3c0;--d:.6s;--r:3deg" aria-label="heart 2"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+        <button class="pick" type="button" style="color:#ee7aa3;--d:1.1s;--r:-2deg" aria-label="heart 3"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+        <button class="pick" type="button" style="color:#ff9ab9;--d:1.6s;--r:4deg" aria-label="heart 4"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+        <button class="pick" type="button" style="color:#f48fb1;--d:.3s;--r:-3deg" aria-label="heart 5"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+        <button class="pick" type="button" style="color:#e87aa0;--d:.9s;--r:2deg" aria-label="heart 6"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+      </div>
+      <div class="rise" style="--i:3;width:100%"><div class="card reveal" id="p-reveal" aria-live="polite">tap a heart to see what's inside ♡</div></div>
+      <div class="stats rise" style="--i:4"><span class="card stat">opened <b id="p-count">0</b> of 6</span></div>
+      <button class="btn ghost sm rise" style="--i:5" type="button" id="p-reset">close all hearts</button>
+    </div>
+  </section>
+
+  <!-- g3 · comfort machine -->
+  <section class="screen" data-id="g3" data-title="the comfort machine" data-state="after" data-deco aria-labelledby="t-g3">
+    <div class="sheet">
+      <h2 id="t-g3" class="rise" style="--i:0" tabindex="-1" data-focus>the comfort machine 🎀</h2>
+      <div class="rise" style="--i:1;width:100%;padding-top:14px">
+        <div class="card machine" id="m-machine">
+          <svg class="m-bow"><use href="#bow"/></svg>
+          <div class="display">
+            <span class="tag" id="m-tag">ready</span>
+            <p class="msg" id="m-msg" aria-live="polite">press the button and i'll find the right words ♡</p>
+          </div>
+          <button class="btn big" type="button" id="m-btn">press for comfort ♡</button>
+          <p class="count">comforts given: <b id="m-n">0</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- g4 · tiny love puzzle -->
+  <section class="screen" data-id="g4" data-title="tiny love puzzle" data-state="after" data-deco aria-labelledby="t-g4">
+    <div class="sheet">
+      <h2 id="t-g4" class="rise" style="--i:0" tabindex="-1" data-focus>tiny love puzzle 🧩</h2>
+      <p class="soft rise" style="--i:1">tap the words in the right order to build a little sentence.</p>
+      <div class="rise" style="--i:2;width:100%"><div class="card slots" id="z-slots"></div></div>
+      <div class="bank rise" style="--i:3" id="z-bank"></div>
+      <p class="note rise" style="--i:4" id="z-note" aria-live="polite"></p>
+      <div class="ctrls rise" style="--i:5">
+        <button class="btn ghost sm" type="button" id="z-hint">hint ♡</button>
+        <button class="btn ghost sm" type="button" id="z-clear">start over</button>
+        <button class="btn sm" type="button" id="z-next" hidden>another one ♡</button>
+      </div>
+      <div class="stats rise" style="--i:6"><span class="card stat">solved <b id="z-solved">0</b></span></div>
+    </div>
+  </section>
+
+  <!-- g5 · love fortune machine -->
+  <section class="screen" data-id="g5" data-title="love fortune machine" data-state="after" data-deco aria-labelledby="t-g5">
+    <div class="sheet">
+      <h2 id="t-g5" class="rise" style="--i:0" tabindex="-1" data-focus>love fortune machine ♡</h2>
+      <div class="ball-wrap rise" style="--i:1"><div class="ball" id="f-ball"><svg><use href="#spark"/></svg></div><div class="stand"></div></div>
+      <p class="soft" id="f-intro">press the button and the crystal ball will tell you today's forecast ♡</p>
+      <div class="ticket" id="f-ticket" hidden>
+        <small>your fortune</small>
+        <p id="f-text" aria-live="polite"></p>
+        <div class="lucky"><span>lucky number <b id="f-num"></b></span><span>lucky colour <b id="f-col"></b></span></div>
+      </div>
+      <button class="btn big rise" style="--i:3" type="button" id="f-btn">get my fortune ♡</button>
+    </div>
+  </section>
+
+  <!-- g6 · tap for a hug -->
+  <section class="screen" data-id="g6" data-title="tap for a hug" data-state="after" data-deco aria-labelledby="t-g6">
+    <div class="sheet">
+      <h2 id="t-g6" class="rise" style="--i:0" tabindex="-1" data-focus>tap for a hug 🫂</h2>
+      <div class="rise" style="--i:1"><button class="hug" id="h-btn" type="button" aria-label="tap for a hug"><svg viewBox="0 0 24 24"><use href="#heart"/><path d="M6.4 7.4c.6-1.5 2-2.3 3.5-2.1" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span>hug</span></button></div>
+      <div class="rise" style="--i:2;width:100%"><div class="card reveal" id="h-msg" aria-live="polite">tap the heart and i'll send you a hug ♡</div></div>
+      <div class="stats rise" style="--i:3"><span class="card stat">hugs sent <b id="h-n">0</b></span></div>
+    </div>
+  </section>
+
+  <!-- g7 · love meter -->
+  <section class="screen" data-id="g7" data-title="love meter" data-state="after" data-deco aria-labelledby="t-g7">
+    <div class="sheet">
+      <h2 id="t-g7" class="rise" style="--i:0" tabindex="-1" data-focus>love meter 🎀</h2>
+      <p class="soft rise" style="--i:1">choose something to measure, then press measure.</p>
+      <div class="chips rise" style="--i:2" id="l-chips">
+        <button class="chip" type="button" data-k="cuteness" aria-pressed="true">cuteness</button>
+        <button class="chip" type="button" data-k="love" aria-pressed="false">love received</button>
+        <button class="chip" type="button" data-k="smile" aria-pressed="false">smile power</button>
+        <button class="chip" type="button" data-k="missed" aria-pressed="false">being missed</button>
+        <button class="chip" type="button" data-k="sweet" aria-pressed="false">sweetness</button>
+      </div>
+      <div class="card panel rise" style="--i:3">
+        <div class="gauge" id="l-gauge">
+          <div class="track"><div class="fill" id="l-fill"></div></div>
+          <div><span class="gauge-num" id="l-num">0%</span><p class="gauge-res" id="l-res" aria-live="polite">ready to measure cuteness ♡</p></div>
+        </div>
+        <button class="btn big" type="button" id="l-btn">measure ♡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- secret · easter egg -->
+  <section class="screen" data-id="secret" data-title="a secret" data-state="after" data-deco aria-labelledby="t-secret">
+    <div class="sheet">
+      <svg class="gift rise" style="--i:0" id="gift" viewBox="0 0 200 170" role="img" aria-label="a little gift box opening">
+        <rect x="34" y="84" width="132" height="78" rx="12" fill="#ffc6d9"/>
+        <rect x="92" y="84" width="16" height="78" fill="#ee7aa3"/>
+        <rect x="34" y="84" width="132" height="10" fill="#f6a3c0" opacity=".7"/>
+        <g class="lid">
+          <rect x="26" y="58" width="148" height="30" rx="10" fill="#f6a3c0"/>
+          <rect x="92" y="58" width="16" height="30" fill="#ee7aa3"/>
+          <use href="#bow" x="62" y="24" width="76" height="53"/>
+        </g>
+      </svg>
+      <p class="eyebrow rise" style="--i:1">secret unlocked</p>
+      <h2 id="t-secret" class="rise" style="--i:2" tabindex="-1" data-focus>you found it ♡</h2>
+      <div class="card letter-card rise" style="--i:3">
+        <p>i hid this little bow here because i knew you'd look closely. you notice all the small things, and that's one of my favourite things about you. i notice you too, every single day.</p>
+      </div>
+      <div class="coupon rise" style="--i:4"><b>one extra-long hug</b><br>valid forever. no expiry, no limit, no questions asked. just say the word ♡</div>
+      <button class="btn rise" style="--i:5" type="button" data-go="hub">back to games ♡</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots svg'));
+  var back = document.getElementById('back');
+  var statusEl = document.getElementById('status');
+  var layer = document.getElementById('hearts');
+  var bigHeart = document.getElementById('bigHeart');
+  var heartSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"></use></svg>';
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var cur = 0;
+  var hooks = {};
+  var last = {};
+  var dotsBox = document.querySelector('.dots');
+
+  function show(n, moveFocus) {
+    if (n < 0 || n >= screens.length) return;
+    var prev = cur;
+    cur = n;
+    screens.forEach(function (s, i) {
+      s.setAttribute('data-state', i === n ? 'active' : (i < n ? 'before' : 'after'));
+      s.inert = i !== n;
+      if (i === n) s.scrollTop = 0;
+    });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === n); });
+    back.hidden = n === 0;
+    dotsBox.classList.toggle('off', n > 4);
+    statusEl.textContent = n <= 4 ? 'page ' + (n + 1) + ' of 5' : (screens[n].getAttribute('data-title') || 'little games');
+    if (prev !== n) { runHook(screens[prev], 'leave'); clearTimers(); }
+    runHook(screens[n], 'enter');
+    if (moveFocus) {
+      var h = screens[n].querySelector('[data-focus]');
+      if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+    }
+  }
+
+  function burst(el, count) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var cols = ['#e45c8d', '#f6a3c0', '#ff8fb3', '#f27fa8'];
+    for (var i = 0; i < count; i++) {
+      var b = document.createElement('span');
+      b.className = 'burst';
+      b.innerHTML = heartSvg;
+      var a = Math.random() * Math.PI * 2;
+      var d = 50 + Math.random() * 70;
+      var s = 10 + Math.random() * 12;
+      b.style.left = x + 'px';
+      b.style.top = y + 'px';
+      b.style.width = s + 'px';
+      b.style.height = s + 'px';
+      b.style.color = cols[i % cols.length];
+      b.style.setProperty('--dx', (Math.cos(a) * d) + 'px');
+      b.style.setProperty('--dy', (Math.sin(a) * d - 30) + 'px');
+      document.body.appendChild(b);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1000); })(b);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-next],[data-restart],[data-go],#back,#bigHeart');
+    if (!t) return;
+    if (t.id === 'bigHeart') { burst(t, 14); return; }
+    if (t.classList.contains('btn')) burst(t, 7);
+    if (t.hasAttribute('data-next')) show(cur + 1, true);
+    else if (t.hasAttribute('data-restart')) show(0, true);
+    else if (t.hasAttribute('data-go')) goId(t.getAttribute('data-go'));
+    else show(cur <= HUB ? cur - 1 : HUB, true);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' && cur < 4) show(cur + 1, true);
+    else if (e.key === 'ArrowLeft' && cur > 0 && cur <= 4) show(cur - 1, true);
+  });
+
+  if (!reduce) {
+    var cols = ['#f6a3c0', '#ee7aa3', '#ffb7cf', '#fff'];
+    for (var i = 0; i < 16; i++) {
+      var h = document.createElement('span');
+      var size = 12 + Math.random() * 18;
+      h.innerHTML = heartSvg;
+      h.style.left = (Math.random() * 96) + '%';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.color = cols[i % cols.length];
+      h.style.animationDuration = (13 + Math.random() * 12) + 's';
+      h.style.animationDelay = (-Math.random() * 24) + 's';
+      layer.appendChild(h);
+    }
+  }
+
+  /* ---------- helpers for the games ---------- */
+  var HUB = 5;
+  var timers = [];
+  var eggFound = false;
+  function $(id) { return document.getElementById(id); }
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function every(fn, ms) { var id = setInterval(fn, ms); timers.push(id); return id; }
+  function clearTimers() { timers.forEach(function (id) { clearTimeout(id); clearInterval(id); }); timers = []; }
+  function runHook(screen, name) {
+    var id = screen && screen.getAttribute('data-id');
+    if (id && hooks[id] && hooks[id][name]) hooks[id][name]();
+  }
+  function goId(id) {
+    for (var i = 0; i < screens.length; i++) {
+      if (screens[i].getAttribute('data-id') === id) { show(i, true); return; }
+    }
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pickIdx(key, arr) {
+    if (arr.length < 2) return 0;
+    var i;
+    do { i = Math.floor(Math.random() * arr.length); } while (i === last[key]);
+    last[key] = i;
+    return i;
+  }
+  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function rm(n) { if (n && n.parentNode) n.parentNode.removeChild(n); }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- hub + secret ---------- */
+  hooks.hub = { enter: function () {
+    $('egg-hint').textContent = eggFound ? 'you found the secret bow ♡ it will always be here' : 'psst... one tiny thing here is hiding a secret ♡';
+  } };
+  hooks.secret = { enter: function () {
+    eggFound = true;
+    later(function () { burst($('gift'), 22); }, 1100);
+    later(function () { burst($('gift'), 14); }, 1700);
+  } };
+
+  /* ---------- 1 · catch my hearts ---------- */
+  var C = { on: false, score: 0, time: 20, best: 0 };
+  var cArena = $('c-arena'), cOverlay = $('c-overlay');
+  var HEART_COLS = ['#f27fa8', '#ee7aa3', '#ff8fb3', '#e45c8d', '#f6a3c0'];
+
+  function cStats() { $('c-score').textContent = C.score; $('c-time').textContent = C.time; $('c-best').textContent = C.best; }
+  function cClear() {
+    Array.prototype.slice.call(cArena.querySelectorAll('.catch,.plus')).forEach(rm);
+  }
+  function cIntro() {
+    C.on = false; C.score = 0; C.time = 20; cStats(); cClear();
+    $('c-title').textContent = 'catch my hearts ♡';
+    $('c-text').textContent = 'tap the hearts as they float up. you have 20 seconds. the little bows are worth 3!';
+    $('c-start').textContent = 'start ♡';
+    cOverlay.hidden = false;
+  }
+  function cSpawn() {
+    var w = cArena.clientWidth, h = cArena.clientHeight;
+    var bow = Math.random() < 0.13;
+    var size = bow ? rnd(48, 58) : rnd(40, 64);
+    var bw = bow ? size * 1.3 : size, bh = bow ? size * 0.91 : size;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'catch';
+    b.setAttribute('aria-label', bow ? 'bow, 3 points' : 'heart');
+    b.setAttribute('data-v', bow ? '3' : '1');
+    b.innerHTML = '<span class="catch-in"><svg><use href="#' + (bow ? 'bow' : 'heart') + '"></use></svg></span>';
+    b.style.width = bw + 'px';
+    b.style.height = bh + 'px';
+    b.style.left = rnd(4, Math.max(5, w - bw - 4)) + 'px';
+    b.style.color = bow ? '#ee7aa3' : HEART_COLS[Math.floor(Math.random() * HEART_COLS.length)];
+    var life;
+    if (reduce) {
+      b.style.animation = 'none';
+      b.style.bottom = rnd(12, Math.max(20, h - bh - 12)) + 'px';
+      life = 2200;
+    } else {
+      var dur = rnd(4, 6.2);
+      b.style.setProperty('--dur', dur + 's');
+      b.style.setProperty('--sway', rnd(-34, 34) + 'px');
+      b.style.setProperty('--h', h + 'px');
+      life = dur * 1000 + 200;
+    }
+    b.addEventListener('click', function () {
+      if (!C.on || b.classList.contains('done')) return;
+      var v = parseInt(b.getAttribute('data-v'), 10);
+      C.score += v;
+      $('c-score').textContent = C.score;
+      replay($('c-score'), 'bump');
+      var ar = cArena.getBoundingClientRect(), br = b.getBoundingClientRect();
+      var p = document.createElement('span');
+      p.className = 'plus';
+      p.textContent = '+' + v;
+      p.style.left = (br.left - ar.left + br.width / 2) + 'px';
+      p.style.top = (br.top - ar.top) + 'px';
+      cArena.appendChild(p);
+      setTimeout(function () { rm(p); }, 850);
+      burst(b, 4);
+      b.classList.add('done');
+      setTimeout(function () { rm(b); }, 380);
+    });
+    cArena.appendChild(b);
+    setTimeout(function () { rm(b); }, life);
+  }
+  function cEnd() {
+    C.on = false;
+    clearTimers();
+    cClear();
+    var s = C.score, title, text;
+    var newBest = s > C.best;
+    if (newBest) C.best = s;
+    cStats();
+    if (s >= 30) { title = 'wow, ' + s + ' hearts!'; text = 'you caught so many. not that you needed to, you already have all of mine ♡'; }
+    else if (s >= 15) { title = 'you caught ' + s + ' hearts ♡'; text = "that's a lot of love collected. i'd say you're officially full of love now."; }
+    else { title = s + ' hearts ♡'; text = 'every heart you caught was meant for you anyway. want to try again?'; }
+    if (newBest && s > 0) title = 'new best: ' + s + ' ♡';
+    $('c-title').textContent = title;
+    $('c-text').textContent = text;
+    $('c-start').textContent = 'play again ♡';
+    cOverlay.hidden = false;
+    replay(cOverlay, 'show');
+    burst($('c-start'), 12);
+  }
+  function cStart() {
+    cClear();
+    C.on = true; C.score = 0; C.time = 20; cStats();
+    cOverlay.hidden = true;
+    cSpawn();
+    every(function () { if (C.on) { cSpawn(); if (Math.random() < 0.35) cSpawn(); } }, 620);
+    every(function () {
+      C.time -= 1;
+      $('c-time').textContent = C.time;
+      if (C.time <= 0) cEnd();
+    }, 1000);
+  }
+  $('c-start').addEventListener('click', cStart);
+  hooks.g1 = { enter: cIntro, leave: function () { C.on = false; cClear(); } };
+
+  /* ---------- 2 · pick a heart ---------- */
+  var PICK = [
+    'you have the kind of smile that fixes bad days.',
+    'i promise to always listen, even to the really long stories.',
+    "you're the cutest person i know, and i've checked.",
+    "fun fact: you're my favourite notification.",
+    "i promise to share my snacks with you. (maybe not the very last bite.)",
+    "you're stronger than you think, and softer than you know.",
+    'thinking about you is my favourite hobby.',
+    'i promise to be your safe place.',
+    'your laugh is my favourite sound.',
+    "you don't have to be perfect. i like you exactly as you are.",
+    "i'm proud of you, even on the days you don't feel proud.",
+    'you and me make a really good team.',
+    'i promise to keep making you laugh with my very silly jokes.',
+    "you're not too much. you're just right.",
+    'somewhere right now, someone is smiling about you. it is me.',
+    'i promise to remember the little things you tell me.',
+    'you make ordinary days feel special.',
+    'warning: this heart contains a very large amount of love for you.',
+    "you're my favourite person to talk about nothing with.",
+    'the world is a little softer because you are in it.'
+  ];
+  var pBtns = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+  var pOpen = {};
+  var P_INTRO = "tap a heart to see what's inside ♡";
+  pBtns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      var rv = $('p-reveal');
+      rv.textContent = PICK[pickIdx('p', PICK)];
+      replay(rv, 'show');
+      btn.classList.add('open');
+      replay(btn, 'wiggle');
+      pOpen[i] = true;
+      $('p-count').textContent = Object.keys(pOpen).length;
+      burst(btn, 5);
+    });
+  });
+  function pReset() {
+    pOpen = {};
+    pBtns.forEach(function (b) { b.classList.remove('open'); });
+    $('p-count').textContent = '0';
+    $('p-reveal').textContent = P_INTRO;
+  }
+  $('p-reset').addEventListener('click', pReset);
+  hooks.g2 = { enter: pReset };
+
+  /* ---------- 3 · comfort machine ---------- */
+  var COMFORT = [
+    { t: 'comfort', m: "it's okay to feel low sometimes. i'm right here with you." },
+    { t: 'comfort', m: "take a deep breath. in... and out. you're doing better than you think." },
+    { t: 'comfort', m: "you don't have to handle everything today. rest a little." },
+    { t: 'comfort', m: "whatever happened today, it doesn't change how wonderful you are." },
+    { t: 'loving', m: 'i love you in every mood you have.' },
+    { t: 'loving', m: "you're the best part of my day, every day." },
+    { t: 'loving', m: 'no matter the distance, my heart stays close to you.' },
+    { t: 'loving', m: "i'm really lucky that it's you." },
+    { t: 'funny', m: 'official notice: you are legally required to be adored.' },
+    { t: 'funny', m: 'scientists confirm you are 99% cute and 1% sleepy.' },
+    { t: 'funny', m: 'this machine has run out of bad vibes. please enjoy the good ones.' },
+    { t: 'funny', m: 'breaking news: someone just thought of you and smiled. it was me.' },
+    { t: 'reassuring', m: "you are not alone. you've got me." },
+    { t: 'reassuring', m: "you're enough, exactly as you are." },
+    { t: 'reassuring', m: "tomorrow is a new day, and i'll be in it too." },
+    { t: 'reassuring', m: "i'm not going anywhere." }
+  ];
+  var mCount = 0;
+  $('m-btn').addEventListener('click', function () {
+    var c = COMFORT[pickIdx('m', COMFORT)];
+    $('m-tag').textContent = c.t;
+    $('m-msg').textContent = c.m;
+    replay(document.querySelector('.display'), 'show');
+    mCount += 1;
+    $('m-n').textContent = mCount;
+    $('m-btn').textContent = 'one more ♡';
+    burst($('m-btn'), 6);
+  });
+
+  /* ---------- 4 · tiny love puzzle ---------- */
+  var SENT = [
+    'you are my favourite person',
+    'i love you more every day',
+    'you make my heart smile',
+    'being with you feels like home',
+    'you will always have me',
+    'my little world has you in it'
+  ];
+  var Z = { target: null, built: [], bank: [], done: false, solved: 0 };
+  var zSlots = $('z-slots'), zBank = $('z-bank'), zNote = $('z-note');
+
+  function zTile(t, where) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile' + (t.hint ? ' ok' : '') + (Z.done ? ' locked' : '');
+    b.textContent = t.w;
+    b.addEventListener('click', function () { zTap(t, where); });
+    return b;
+  }
+  function zRender() {
+    zSlots.innerHTML = '';
+    zBank.innerHTML = '';
+    Z.built.forEach(function (t, i) {
+      var b = zTile(t, 'slot');
+      if (Z.done) { b.classList.add('win'); b.style.setProperty('--k', i); }
+      zSlots.appendChild(b);
+    });
+    for (var k = Z.built.length; k < Z.target.length; k++) {
+      var s = document.createElement('div');
+      s.className = 'slot';
+      zSlots.appendChild(s);
+    }
+    Z.bank.forEach(function (t) { zBank.appendChild(zTile(t, 'bank')); });
+  }
+  function zNew() {
+    var s = SENT[pickIdx('z', SENT)];
+    Z.target = s.split(' ');
+    var tiles = Z.target.map(function (w, i) { return { w: w, id: i }; });
+    var sh, n = 0;
+    do { sh = shuffle(tiles.slice()); n++; }
+    while (n < 30 && sh.map(function (t) { return t.w; }).join(' ') === s);
+    Z.bank = sh; Z.built = []; Z.done = false;
+    zNote.textContent = 'tap the words in the right order ♡';
+    $('z-next').hidden = true;
+    $('z-hint').disabled = false;
+    zRender();
+  }
+  function zCheck() {
+    if (Z.built.length !== Z.target.length) return;
+    var got = Z.built.map(function (t) { return t.w; });
+    var right = 0;
+    got.forEach(function (w, i) { if (w === Z.target[i]) right++; });
+    if (right === Z.target.length) {
+      Z.done = true;
+      Z.solved += 1;
+      $('z-solved').textContent = Z.solved;
+      zNote.textContent = 'you did it! and yes, every word of it is true ♡';
+      $('z-next').hidden = false;
+      $('z-hint').disabled = true;
+      zRender();
+      burst(zSlots, 18);
+      later(function () { burst(zSlots, 12); }, 450);
+    } else {
+      zNote.textContent = right + ' of ' + Z.target.length + ' words are in the right spot. so close, tap a word to take it back ♡';
+      replay(zSlots, 'shake');
+    }
+  }
+  function zTap(t, where) {
+    if (Z.done) return;
+    if (where === 'bank') {
+      Z.bank.splice(Z.bank.indexOf(t), 1);
+      Z.built.push(t);
+      zNote.textContent = '';
+      zRender();
+      zCheck();
+    } else {
+      Z.built.splice(Z.built.indexOf(t), 1);
+      t.hint = false;
+      Z.bank.push(t);
+      zNote.textContent = '';
+      zRender();
+    }
+  }
+  $('z-hint').addEventListener('click', function () {
+    if (Z.done) return;
+    var k = 0;
+    while (k < Z.built.length && Z.built[k].w === Z.target[k]) k++;
+    Z.built.splice(k).forEach(function (t) { t.hint = false; Z.bank.push(t); });
+    var want = Z.target[Z.built.length];
+    for (var i = 0; i < Z.bank.length; i++) {
+      if (Z.bank[i].w === want) {
+        var t = Z.bank.splice(i, 1)[0];
+        t.hint = true;
+        Z.built.push(t);
+        break;
+      }
+    }
+    zNote.textContent = 'psst... the next word is "' + want + '" ♡';
+    zRender();
+    zCheck();
+  });
+  $('z-clear').addEventListener('click', function () {
+    if (Z.done) return;
+    Z.built.splice(0).forEach(function (t) { t.hint = false; Z.bank.push(t); });
+    zNote.textContent = 'fresh start ♡';
+    zRender();
+  });
+  $('z-next').addEventListener('click', zNew);
+  hooks.g4 = { enter: function () { if (!Z.target || Z.done) zNew(); } };
+
+  /* ---------- 5 · love fortune machine ---------- */
+  var FORTUNES = [
+    "today's forecast: 100% chance of being adored.",
+    'warning: excessive cuteness detected.',
+    'a surprise hug is heading your way. please brace yourself.',
+    "you will smile for no reason today. it's because someone loves you.",
+    'alert: your cuteness level is above the legal limit.',
+    'expect scattered compliments with a high chance of hugs.',
+    "someone is thinking of you right now. (it's me. again.)",
+    'you will receive unlimited love today. no refunds.',
+    'the stars say you deserve snacks and a long cuddle.',
+    "today's mood: soft, sparkly and very loved."
+  ];
+  var F_COLS = ['baby pink', 'blush', 'strawberry milk', 'cream', 'rosy cheeks', 'bubblegum'];
+  var F_NUMS = ['7', '14', '21', '99', '143', '520', '3', '11'];
+  function fReset() {
+    $('f-btn').disabled = false;
+    $('f-intro').hidden = false;
+    $('f-intro').textContent = "press the button and the crystal ball will tell you today's forecast ♡";
+    $('f-ticket').hidden = true;
+    $('f-btn').textContent = 'get my fortune ♡';
+  }
+  $('f-btn').addEventListener('click', function () {
+    var btn = $('f-btn');
+    btn.disabled = true;
+    $('f-intro').hidden = false;
+    $('f-intro').textContent = 'the crystal ball is thinking...';
+    replay($('f-ball'), 'shake');
+    later(function () {
+      $('f-text').textContent = FORTUNES[pickIdx('f', FORTUNES)];
+      $('f-num').textContent = F_NUMS[Math.floor(Math.random() * F_NUMS.length)];
+      $('f-col').textContent = F_COLS[Math.floor(Math.random() * F_COLS.length)];
+      $('f-intro').hidden = true;
+      $('f-ticket').hidden = false;
+      replay($('f-ticket'), 'show');
+      btn.textContent = 'another fortune ♡';
+      btn.disabled = false;
+      burst($('f-ball'), 9);
+    }, 850);
+  });
+  hooks.g5 = { enter: fReset, leave: fReset };
+
+  /* ---------- 6 · tap for a hug ---------- */
+  var HUGS = [
+    '*hugs you very tight* there. all better ♡',
+    "a big warm hug just for you. i'm squeezing a little extra.",
+    'hug delivered. hold on to it for as long as you need.',
+    'one cozy hug, with sparkles on top.',
+    'a soft, long hug. no rush at all.',
+    'incoming bear hug! may cause sudden smiling.',
+    "i wish i could hug you right now. here's the next best thing ♡",
+    'a hug and a forehead kiss, both included.',
+    'hug sent with 100% love and 0% letting go.'
+  ];
+  var hCount = 0;
+  $('h-btn').addEventListener('click', function () {
+    var btn = $('h-btn');
+    replay(btn, 'squish');
+    burst(btn, 22);
+    $('h-msg').textContent = HUGS[pickIdx('h', HUGS)];
+    replay($('h-msg'), 'show');
+    hCount += 1;
+    $('h-n').textContent = hCount;
+  });
+
+  /* ---------- 7 · love meter ---------- */
+  var METER = {
+    cuteness: { label: 'cuteness', r: [
+      { n: '∞', t: 'cuteness: unmeasurable' },
+      { n: '9,999%', t: 'cuteness: the meter broke. please send a bigger meter.' },
+      { n: '1000%', t: 'cuteness: dangerously high. handle with a hug.' }
+    ] },
+    love: { label: 'love received', r: [
+      { n: '∞', t: 'love received: unlimited' },
+      { n: '100%+', t: 'love received: more than this meter can hold' },
+      { n: '24/7', t: 'love received: all day, every day, no breaks' }
+    ] },
+    smile: { label: 'smile power', r: [
+      { n: '∞', t: 'smile power: brightens the whole room' },
+      { n: '5000%', t: 'smile power: stronger than the sun, and nicer too' },
+      { n: '999%', t: 'smile power: may cause accidental happiness' }
+    ] },
+    missed: { label: 'being missed', r: [
+      { n: '24/7', t: 'being missed: all day and all night' },
+      { n: '∞', t: 'being missed: off the charts, again' },
+      { n: '1000%', t: 'being missed: a very tall number' }
+    ] },
+    sweet: { label: 'sweetness', r: [
+      { n: '110%', t: 'sweetness: sugar has asked you for lessons' },
+      { n: '∞', t: 'sweetness: dentists are concerned' },
+      { n: '9,000%', t: 'sweetness: strawberry milk is jealous' }
+    ] }
+  };
+  var lKey = 'cuteness', lBusy = false;
+  function lReset() {
+    lBusy = false;
+    $('l-btn').disabled = false;
+    $('l-btn').textContent = 'measure ♡';
+    var f = $('l-fill');
+    f.style.transition = 'none';
+    f.style.width = '0%';
+    $('l-num').textContent = '0%';
+    $('l-res').textContent = 'ready to measure ' + METER[lKey].label + ' ♡';
+    $('l-gauge').classList.remove('over');
+  }
+  Array.prototype.slice.call(document.querySelectorAll('#l-chips .chip')).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      if (lBusy) return;
+      lKey = chip.getAttribute('data-k');
+      Array.prototype.slice.call(document.querySelectorAll('#l-chips .chip')).forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      lReset();
+    });
+  });
+  $('l-btn').addEventListener('click', function () {
+    if (lBusy) return;
+    lBusy = true;
+    $('l-btn').disabled = true;
+    var f = $('l-fill');
+    $('l-gauge').classList.remove('over');
+    f.style.transition = 'none';
+    f.style.width = '0%';
+    void f.offsetWidth;
+    f.style.transition = 'width 1.3s ease-out';
+    f.style.width = '100%';
+    $('l-res').textContent = 'measuring...';
+    var p = 0;
+    var id = every(function () {
+      p = Math.min(100, p + 2 + Math.floor(Math.random() * 3));
+      $('l-num').textContent = p + '%';
+      if (p >= 100) {
+        clearInterval(id);
+        later(function () {
+          var r = METER[lKey].r[pickIdx('l' + lKey, METER[lKey].r)];
+          $('l-num').textContent = r.n;
+          $('l-res').textContent = r.t;
+          replay($('l-gauge'), 'over');
+          burst($('l-num'), 14);
+          lBusy = false;
+          $('l-btn').disabled = false;
+          $('l-btn').textContent = 'measure again ♡';
+        }, 260);
+      }
+    }, 32);
+  });
+  hooks.g7 = { enter: lReset, leave: lReset };
+
+  show(0, false);
+})();
+</script>
+
+</body></html>
